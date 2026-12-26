@@ -1,6 +1,7 @@
 const cloud = require("wx-server-sdk");
 const { publishShare, getShare, getShareQrCode } = require("./common/shareBio");
 const { publishResonance, getResonance } = require("./common/shareResonance");
+const { checkGenerateAccess, grantAdCredit } = require("./common/generateQuota");
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 
@@ -31,6 +32,14 @@ exports.main = async (event) => {
 
     if (action === "getResonance") {
       return getResonance(db, event.resonanceId);
+    }
+
+    if (action === "checkGenerateAccess") {
+      return checkGenerateAccess(openid);
+    }
+
+    if (action === "grantAdCredit") {
+      return grantAdCredit(openid);
     }
 
     if (action === "qrcode") {

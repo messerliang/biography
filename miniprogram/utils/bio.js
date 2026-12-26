@@ -642,6 +642,10 @@ function getGenerateErrorMessage(err) {
   if (isTimeoutError(err)) {
     return "生成超时（云函数上限 60 秒）。请稍后重试、选「短篇」或精简素材。";
   }
+  const code = String(err?.code || "").trim();
+  if (code === "NEED_AD") {
+    return "请返回上一页，观看短视频后再生成。";
+  }
   const msg = String(err?.message || err?.errMsg || "").trim();
   if (msg) return msg;
   return "生成失败，请确认云函数 generateBiography 已部署且 DEEPSEEK_API_KEY 已配置。";
@@ -666,6 +670,27 @@ function clearGeneratePayload() {
 function navigateToGenerate(payload) {
   saveGeneratePayload(payload);
   wx.navigateTo({ url: "/pages/bio/result/result" });
+}
+
+/**
+ * 生成前门闩：校验免费次数 / 激励视频，通过后再进入结果页
+ */
+async function navigateToGenerateWithAccess(payload) {
+  const { requestGenerateAccess } = require("./generateAccess");
+  wx.showLoading({ title: "准备中…", mask: true });
+  try {
+    const { ok } = await requestGenerateAccess();
+    if (!ok) return false;
+    navigateToGenerate(payload);
+    return true;
+  } catch (err) {
+    console.warn("navigateToGenerateWithAccess", err);
+    // 门闩异常时不阻断（广告默认关闭阶段优先保证可用）
+    navigateToGenerate(payload);
+    return true;
+  } finally {
+    wx.hideLoading();
+  }
 }
 
 async function ensureCloudReady() {
@@ -743,7 +768,9 @@ async function streamBiography({
     const result = await callCloudFunction("generateBiography", payload, { timeout: 90000 });
 
     if (!result.success) {
-      throw new Error(result.message || "传记生成失败");
+      const genErr = new Error(result.message || "传记生成失败");
+      genErr.code = result.code || "";
+      throw genErr;
     }
 
     if (onStatus) {
@@ -1085,5 +1112,6 @@ module.exports = {
   getGeneratePayload,
   clearGeneratePayload,
   navigateToGenerate,
+  navigateToGenerateWithAccess,
   getDefaultForm,
 };

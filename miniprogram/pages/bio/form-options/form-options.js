@@ -14,7 +14,7 @@ const {
   getFormDraft,
   saveFormDraft,
   clearFormDraft,
-  navigateToGenerate,
+  navigateToGenerateWithAccess,
 } = require("../../../utils/bio");
 
 const FORM_SECTION_FIELDS = [
@@ -174,6 +174,6 @@ Page({
     if (this.data.selectedStyle === "yanqing") {
       payload.yanqingTone = this.data.yanqingTone;
     }
-    navigateToGenerate(payload);
+    navigateToGenerateWithAccess(payload);
   },
 });

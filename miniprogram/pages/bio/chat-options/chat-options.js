@@ -15,7 +15,7 @@ const {
   getChatDraft,
   saveChatDraft,
   clearChatDraft,
-  navigateToGenerate,
+  navigateToGenerateWithAccess,
 } = require("../../../utils/bio");
 
 Page({
@@ -171,6 +171,6 @@ Page({
     if (this.data.selectedStyle === "yanqing") {
       payload.yanqingTone = this.data.yanqingTone;
     }
-    navigateToGenerate(payload);
+    navigateToGenerateWithAccess(payload);
   },
 });

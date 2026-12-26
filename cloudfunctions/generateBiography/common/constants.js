@@ -14,6 +14,10 @@ const RATE_LIMITS = {
 
 const AUDIT_COLLECTION = "bio_audit_log";
 const RATE_LIMIT_COLLECTION = "bio_rate_limit";
+const GENERATE_QUOTA_COLLECTION = "bio_generate_quota";
+
+/** 新用户累计免费生成次数（按 openid，非每日重置） */
+const FREE_GENERATE_LIMIT = 3;
 
 module.exports = {
   DEEPSEEK_API_URL,
@@ -22,4 +26,6 @@ module.exports = {
   RATE_LIMITS,
   AUDIT_COLLECTION,
   RATE_LIMIT_COLLECTION,
+  GENERATE_QUOTA_COLLECTION,
+  FREE_GENERATE_LIMIT,
 };

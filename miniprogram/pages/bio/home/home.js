@@ -28,10 +28,6 @@ Page({
     wx.navigateTo({ url: "/pages/bio/chat/chat" });
   },
 
-  goVideo() {
-    wx.navigateTo({ url: "/pages/bio/video/video" });
-  },
-
   goTimeline() {
     wx.navigateTo({ url: "/pages/bio/timeline/timeline" });
   },

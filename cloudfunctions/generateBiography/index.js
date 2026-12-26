@@ -15,6 +15,7 @@ const {
 } = require("./common/prompts");
 const { parseBiographyWithFigureMatch } = require("./common/figureMatch");
 const { writeAuditLog, sha256 } = require("./common/audit");
+const { consumeGenerateSlot, checkGenerateAccess, grantAdCredit } = require("./common/generateQuota");
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 
@@ -34,6 +35,14 @@ function extraTokensForFigureMatch() {
 exports.main = async (event) => {
   const wxContext = cloud.getWXContext();
   const openid = wxContext.OPENID;
+  const action = event?.action;
+
+  if (action === "checkGenerateAccess") {
+    return checkGenerateAccess(openid);
+  }
+  if (action === "grantAdCredit") {
+    return grantAdCredit(openid);
+  }
 
   if (!openid) {
     return { success: false, code: "UNAUTHORIZED", message: "用户未授权" };
@@ -42,6 +51,17 @@ exports.main = async (event) => {
   const rate = await checkRateLimit(openid, "biography");
   if (!rate.allowed) {
     return { success: false, code: "RATE_LIMIT", message: rate.message };
+  }
+
+  const quota = await consumeGenerateSlot(openid);
+  if (!quota.allowed) {
+    return {
+      success: false,
+      code: quota.code || "NEED_AD",
+      message: quota.message || "请先观看短视频后再生成",
+      needAd: !!quota.needAd,
+      adUnitId: quota.adUnitId || "",
+    };
   }
 
   const source = event?.source;

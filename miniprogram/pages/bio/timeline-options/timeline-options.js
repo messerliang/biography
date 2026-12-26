@@ -14,7 +14,7 @@ const {
   isNodeFilled,
   countFilledNodes,
   getActiveExampleNodes,
-  navigateToGenerate,
+  navigateToGenerateWithAccess,
   normalizeWuxiaTone,
   DEFAULT_WUXIA_TONE,
   normalizeYanqingTone,
@@ -150,7 +150,7 @@ Page({
       const nodesToSend = sortTimelineNodes(filledNodes, {
         manualSort: this.data.manualSort,
       });
-      navigateToGenerate({
+      navigateToGenerateWithAccess({
         source: "timeline",
         style: this.data.selectedStyle,
         length: this.data.selectedLength,

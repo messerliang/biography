@@ -8,7 +8,7 @@
         <view class="hero-subtitle-line">传承记忆</view>
       </view>
     </view>
-    <view class="hero-desc">四种方式，选择最适合您的创作路径</view>
+    <view class="hero-desc">三种方式，选择最适合您的创作路径</view>
   </view>
 
   <!-- 时间轴创作 -->
@@ -61,30 +61,6 @@
           <view class="mini-title">AI 访谈</view>
         </view>
         <view class="mini-desc">像聊天一样被引导回忆，适合不知从何说起</view>
-      </view>
-    </view>
-  </view>
-
-  <!-- 视频讲述（浅色） -->
-  <view class="section">
-    <view class="section-head">
-      <text class="section-title">视频讲述</text>
-      <text class="section-tip">语音自动识别</text>
-    </view>
-    <view class="card" bindtap="goVideo">
-      <view class="card-main">
-        <view class="card-icon video-icon">
-          <image class="card-icon-img card-icon-img--lg" src="/assets/bio/icons/icon-video.svg" mode="aspectFit"/>
-        </view>
-        <view class="card-body">
-          <view class="card-title">视频口述</view>
-          <view class="card-desc">拍摄或从相册导入讲述视频，AI 提取语音并生成传记</view>
-          <view class="light-tags">
-            <text class="light-tag">相册导入</text>
-            <text class="light-tag">现场拍摄</text>
-            <text class="light-tag">最长 10 分钟</text>
-          </view>
-        </view>
       </view>
     </view>
   </view>
