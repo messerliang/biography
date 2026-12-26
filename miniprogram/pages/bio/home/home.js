@@ -35,4 +35,8 @@ Page({
   goHistory() {
     wx.navigateTo({ url: "/pages/bio/history/history" });
   },
+
+  goSample() {
+    wx.navigateTo({ url: "/pages/bio/sample/sample" });
+  },
 });

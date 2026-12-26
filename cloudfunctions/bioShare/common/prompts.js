@@ -952,7 +952,17 @@ const {
   getFigureMatchUserAppend,
 } = require("./figureMatch");
 
-function buildBiographyUserPrompt({ source, material, style, length, person, truncated, wuxiaTone, yanqingTone }) {
+function buildBiographyUserPrompt({
+  source,
+  material,
+  style,
+  length,
+  person,
+  truncated,
+  wuxiaTone,
+  yanqingTone,
+  figureDiversity,
+}) {
   const normalizedStyle = normalizeWritingStyleKey(style);
   const sourceHint = SOURCE_CONTEXT[source] || SOURCE_CONTEXT.form;
   const materialLabel = truncated ? "素材（较长内容已做优先截取）" : "原始素材";
@@ -1000,7 +1010,7 @@ function buildBiographyUserPrompt({ source, material, style, length, person, tru
 
   const figureKind = getFigureMatchKind(normalizedStyle, wuxiaTone);
   const figureHint = figureKind
-    ? `\n\n${getFigureMatchUserAppend(figureKind, { classicalPick, material })}`
+    ? `\n\n${getFigureMatchUserAppend(figureKind, { classicalPick, material, diversity: figureDiversity })}`
     : "";
   const figureMaterialLock =
     figureKind === "historical"

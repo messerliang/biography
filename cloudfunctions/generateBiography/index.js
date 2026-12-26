@@ -14,6 +14,7 @@ const {
   getFigureMatchKind,
 } = require("./common/prompts");
 const { parseBiographyWithFigureMatch } = require("./common/figureMatch");
+const { loadFigureDiversity, recordFigureMatch } = require("./common/figureDiversity");
 const { writeAuditLog, sha256 } = require("./common/audit");
 const { consumeGenerateSlot, checkGenerateAccess, grantAdCredit } = require("./common/generateQuota");
 
@@ -85,6 +86,7 @@ exports.main = async (event) => {
   const prepared = prepareMaterial(inputCheck.text, length);
   const withFigureMatch = isFigureMatchEnabled(style, wuxiaTone);
   const figureKind = getFigureMatchKind(style, wuxiaTone);
+  const figureDiversity = figureKind ? await loadFigureDiversity(openid, figureKind) : null;
 
   try {
     const isFeaturedMode = isFeaturedBiographyStyle(style, wuxiaTone, yanqingTone);
@@ -133,6 +135,7 @@ exports.main = async (event) => {
             truncated: prepared.truncated,
             wuxiaTone,
             yanqingTone,
+            figureDiversity,
           }),
         },
       ],
@@ -159,6 +162,10 @@ exports.main = async (event) => {
     const outputCheck = filterOutput(content);
     if (!outputCheck.allowed) {
       return { success: false, code: outputCheck.code, message: outputCheck.message };
+    }
+
+    if (figureMatch?.name && figureKind) {
+      await recordFigureMatch(openid, figureKind, figureMatch.name);
     }
 
     await writeAuditLog({

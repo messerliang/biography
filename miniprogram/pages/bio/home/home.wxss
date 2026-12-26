@@ -428,3 +428,24 @@
 .history-count {
   color: #c4a574;
 }
+
+.sample-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20rpx;
+  padding: 28rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(61, 43, 31, 0.06);
+}
+
+.sample-link:active {
+  background: #fdfbf8;
+}
+
+.sample-label {
+  font-size: 28rpx;
+  color: #8b7355;
+  letter-spacing: 6rpx;
+}

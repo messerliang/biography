@@ -1,0 +1,68 @@
+<view class="page">
+  <view class="list">
+    <view
+      wx:for="{{list}}"
+      wx:key="id"
+      class="item"
+      bindtap="viewDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="item-title">{{item.title}}</view>
+      <view class="item-meta">
+        <text wx:if="{{item.sourceLabel}}">{{item.sourceLabel}}</text>
+        <text class="dot" wx:if="{{item.sourceLabel}}">·</text>
+        <text>{{item.styleLabel}}</text>
+      </view>
+      <view class="item-preview">{{item.preview}}</view>
+    </view>
+  </view>
+</view>
+
+<view class="modal-mask" wx:if="{{showDetail}}" bindtap="closeDetail">
+  <view class="modal-content" catchtap="stopProp">
+    <view class="modal-header">
+      <view class="modal-title">{{detail.title}}</view>
+      <view class="modal-meta">{{detail.sourceLabel}} · {{detail.styleLabel}}</view>
+    </view>
+
+    <view class="read-tools">
+      <text class="read-label">字号</text>
+      <text class="read-btn {{fontSizeKey === 'small' ? 'active' : ''}}" bindtap="switchFontSize" data-size="small">小</text>
+      <text class="read-btn {{fontSizeKey === 'medium' ? 'active' : ''}}" bindtap="switchFontSize" data-size="medium">中</text>
+      <text class="read-btn {{fontSizeKey === 'large' ? 'active' : ''}}" bindtap="switchFontSize" data-size="large">大</text>
+    </view>
+
+    <scroll-view class="modal-scroll" scroll-y enhanced>
+      <view class="modal-body">
+        <bio-content content="{{detail.content}}" subject-name="{{detail.subjectName}}" font-size="{{fontSize}}" />
+
+        <view class="resonance-panel" wx:if="{{detail.figureMatch}}">
+          <view class="resonance-teaser" wx:if="{{!detail.figureMatchRevealed}}">
+            <view class="resonance-teaser-title">{{detail.resonanceMeta.label}}</view>
+            <view class="resonance-teaser-desc">点击揭晓与您气质相近的历史人物</view>
+            <button class="resonance-reveal-btn" catchtap="revealFigureMatch">{{detail.resonanceMeta.revealBtn}}</button>
+          </view>
+          <view class="resonance-card" wx:else>
+            <view class="resonance-card-header">{{detail.resonanceMeta.cardHeader}}</view>
+            <view class="resonance-name">{{detail.figureMatch.name}}</view>
+            <view class="resonance-alias" wx:if="{{detail.figureMatch.alias}}">{{detail.figureMatch.alias}}</view>
+            <view class="resonance-era" wx:if="{{detail.figureMatch.era}}">{{detail.figureMatch.era}}</view>
+            <view class="resonance-tagline" wx:if="{{detail.figureMatch.tagline}}">「{{detail.figureMatch.tagline}}」</view>
+            <view class="resonance-section">为何相通</view>
+            <view class="resonance-reason" wx:for="{{detail.figureMatch.reasons}}" wx:key="*this">· {{item}}</view>
+            <view class="resonance-section">{{detail.resonanceMeta.storyTitle}}</view>
+            <view class="resonance-story">{{detail.figureMatch.story}}</view>
+            <view class="resonance-section">与您的呼应</view>
+            <view class="resonance-bridge">{{detail.figureMatch.bridge}}</view>
+            <view class="resonance-disclaimer" wx:if="{{detail.figureMatch.disclaimer}}">{{detail.figureMatch.disclaimer}}</view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="modal-actions">
+      <button class="modal-btn" bindtap="copyDetail">复制</button>
+      <button class="modal-btn primary" bindtap="closeDetail">关闭</button>
+    </view>
+  </view>
+</view>

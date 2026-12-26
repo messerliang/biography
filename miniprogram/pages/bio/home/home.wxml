@@ -70,4 +70,8 @@
     <text class="history-label">我的传记</text>
     <text class="history-count" wx:if="{{historyCount > 0}}">（{{historyCount}}）</text>
   </view>
+
+  <view class="sample-link" bindtap="goSample">
+    <text class="sample-label">传记示例</text>
+  </view>
 </view>

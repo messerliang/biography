@@ -206,7 +206,7 @@ function exportBiographyToImage({ title, content, styleLabel, sourceLabel }) {
           if (last) last.text = `${last.text || ""}……（内容过长已截断）`;
         }
 
-        const meta = [styleLabel, sourceLabel].filter(Boolean).join(" · ");
+        const meta = [sourceLabel, styleLabel].filter(Boolean).join(" · ");
         let height = padding;
         height += meta ? lineHeight + 16 : 0;
         height += 24;

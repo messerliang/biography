@@ -207,6 +207,14 @@
   width: 100%;
   margin-top: 48rpx;
   text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.sample-section .item {
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .sample-title {
@@ -343,10 +351,25 @@
   margin-top: 12rpx;
 }
 
-.resonance-alias {
+.resonance-alias,
+.resonance-era {
   font-size: 22rpx;
   color: #8b7355;
   margin-top: 6rpx;
+}
+
+.resonance-tagline {
+  font-size: 24rpx;
+  color: #8b6914;
+  margin-top: 10rpx;
+  line-height: 1.5;
+}
+
+.resonance-disclaimer {
+  margin-top: 20rpx;
+  font-size: 22rpx;
+  color: #a89580;
+  line-height: 1.5;
 }
 
 .resonance-section {

@@ -3,7 +3,7 @@
 ## 1. 环境
 
 - 云环境 ID：`cloud1-d6g7w5pav096b922a`（已在 `miniprogram/app.js` 配置）
-- 模型：DeepSeek API `deepseek-chat`（V3）
+- 模型：DeepSeek API `deepseek-flash`（当前由 DeepSeek-V4.1-Flash 提供；请求中关闭思考模式，以适配云函数超时）
 
 ## 2. 云函数
 
@@ -48,6 +48,8 @@ cd cloudfunctions
 - `bio_shares`：传记分享落地页
 - `bio_resonances`：知音卡片分享落地页
 - `bio_generate_quota`：用户生成免费次数 / 广告额度（按 openid；默认新用户累计免费 3 次）
+- `bio_figure_recent`：每位用户最近匹配过的史海知音 / 江湖知音，用于避免同一人连续抽到同一角色
+- `bio_figure_heat`：近 7 天各角色被匹配次数，用于避免大量用户都落到少数热门人物
 - `bio_audit_log`（可选）：加密审计日志，`ENABLE_PII_AUDIT=true` 时使用
 
 ## 5. 部署步骤

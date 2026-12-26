@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "传记示例",
+  "usingComponents": {
+    "bio-content": "/components/bio-content/index"
+  }
+}

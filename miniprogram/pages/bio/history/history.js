@@ -53,7 +53,19 @@ Page({
   data: {
     list: [],
     filteredList: [],
-    samples: getSampleBiographies(),
+    samples: getSampleBiographies().map((item) => ({
+      ...item,
+      styleLabel: getStyleLabel(item.style, { wuxiaTone: item.wuxiaTone, yanqingTone: item.yanqingTone }),
+      sourceLabel: item.source ? getSourceLabel(item.source) : "",
+      preview: (() => {
+        const text = String(item.content || "")
+          .replace(/^#+\s*/gm, "")
+          .replace(/\*\*/g, "")
+          .replace(/\s+/g, " ")
+          .trim();
+        return text.slice(0, 120) + (text.length > 120 ? "……" : "");
+      })(),
+    })),
     searchKeyword: "",
     filterKey: "all",
     filterTabs: FILTER_TABS,
@@ -150,8 +162,12 @@ Page({
         showDetail: true,
         detail: {
           ...sample,
-          styleLabel: getStyleLabel(sample.style),
-          sourceLabel: getSourceLabel(sample.source),
+          subjectName: "",
+          styleLabel: getStyleLabel(sample.style, { wuxiaTone: sample.wuxiaTone, yanqingTone: sample.yanqingTone }),
+          sourceLabel: sample.source ? getSourceLabel(sample.source) : "示例",
+          figureMatch: sample.figureMatch?.enabled ? sample.figureMatch : null,
+          figureMatchRevealed: false,
+          resonanceMeta: sample.figureMatch?.enabled ? getResonanceMeta(sample.figureMatch.kind) : null,
           isSample: true,
         },
       });
@@ -193,7 +209,9 @@ Page({
   revealDetailFigureMatch() {
     const detail = this.data.detail;
     if (!detail?.figureMatch) return;
-    updateBiographyResonance(detail.id, { figureMatchRevealed: true });
+    if (!detail.isSample) {
+      updateBiographyResonance(detail.id, { figureMatchRevealed: true });
+    }
     this.setData({ detail: { ...detail, figureMatchRevealed: true } });
   },
 

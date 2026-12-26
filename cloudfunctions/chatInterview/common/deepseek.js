@@ -70,6 +70,8 @@ async function chatCompletion(messages, options = {}) {
     temperature,
     max_tokens,
     stream: false,
+    // deepseek-flash 默认开启思考；传记/访谈需非思考模式，否则易超时且 temperature 无效
+    thinking: { type: "disabled" },
   };
   if (response_format) body.response_format = response_format;
 

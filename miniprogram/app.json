@@ -10,6 +10,7 @@
     "pages/bio/share/share",
     "pages/bio/resonance/resonance",
     "pages/bio/history/history",
+    "pages/bio/sample/sample",
     "pages/bio/timeline/timeline",
     "pages/bio/timeline-options/timeline-options",
     "pages/bio/nodeedit/nodeedit",

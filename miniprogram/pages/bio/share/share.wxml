@@ -1,7 +1,7 @@
 <view class="page">
   <view class="header" wx:if="{{!loading && !error && share}}">
     <view class="title">{{share.title}}</view>
-    <view class="meta">{{share.styleLabel}}{{share.sourceLabel ? ' · ' + share.sourceLabel : ''}}</view>
+    <view class="meta">{{share.sourceLabel ? share.sourceLabel + ' · ' : ''}}{{share.styleLabel}}</view>
   </view>
 
   <view class="loading-wrap" wx:if="{{loading}}">

@@ -58,47 +58,174 @@ function getHistoricalStyleAuthorBlockHint(classicalPick) {
 禁止匹配以下人物（本篇文风模板代表，非用户人生事实）：${names}。${extra}`;
 }
 
-function pickHistoricalFigureHints(material) {
+const HISTORICAL_POOL = [
+  { name: "鲁班", era: "春秋", note: "以巧艺立身", tags: ["craft"] },
+  { name: "马钧", era: "三国", note: "工巧发明", tags: ["craft"] },
+  { name: "李春", era: "隋代", note: "营造桥梁", tags: ["craft"] },
+  { name: "宇文恺", era: "隋代", note: "规划营造", tags: ["craft"] },
+  { name: "毕昇", era: "宋代", note: "活字工艺", tags: ["craft"] },
+  { name: "蔡伦", era: "东汉", note: "改进造纸", tags: ["craft"] },
+  { name: "黄道婆", era: "元代", note: "纺织革新", tags: ["craft", "textile"] },
+  { name: "宋应星", era: "明代", note: "记录百工", tags: ["craft"] },
+  { name: "张衡", era: "东汉", note: "器械与观测", tags: ["craft", "study"] },
+  { name: "沈括", era: "宋代", note: "格物实务", tags: ["craft", "study"] },
+  { name: "张骞", era: "汉代", note: "远行求索", tags: ["travel"] },
+  { name: "班超", era: "东汉", note: "远行任事", tags: ["travel"] },
+  { name: "玄奘", era: "唐代", note: "西行求法", tags: ["travel", "study"] },
+  { name: "郑和", era: "明代", note: "远航任事", tags: ["travel"] },
+  { name: "徐霞客", era: "明代", note: "行旅考察", tags: ["travel"] },
+  { name: "鉴真", era: "唐代", note: "东渡传艺", tags: ["travel"] },
+  { name: "孔子", era: "春秋", note: "教化传道", tags: ["teach"] },
+  { name: "朱熹", era: "宋代", note: "讲学育人", tags: ["teach", "study"] },
+  { name: "王守仁", era: "明代", note: "讲学与事功", tags: ["teach"] },
+  { name: "郑板桥", era: "清代", note: "亲民务实", tags: ["farm", "local"] },
+  { name: "贾思勰", era: "北魏", note: "整理农事", tags: ["farm"] },
+  { name: "徐光启", era: "明代", note: "农政实务", tags: ["farm", "study"] },
+  { name: "陶渊明", era: "东晋", note: "归田自守", tags: ["farm"] },
+  { name: "华佗", era: "东汉", note: "行医济世", tags: ["medic"] },
+  { name: "张仲景", era: "东汉", note: "临证著书", tags: ["medic"] },
+  { name: "孙思邈", era: "唐代", note: "医者仁心", tags: ["medic"] },
+  { name: "李时珍", era: "明代", note: "本草实践", tags: ["medic"] },
+  { name: "扁鹊", era: "战国", note: "周游行医", tags: ["medic"] },
+  { name: "颜真卿", era: "唐代", note: "担当实干", tags: ["duty"] },
+  { name: "王冕", era: "元代", note: "布衣自守", tags: ["plain"] },
+  { name: "包拯", era: "宋代", note: "公正任事", tags: ["duty"] },
+  { name: "海瑞", era: "明代", note: "清廉任事", tags: ["duty"] },
+  { name: "于谦", era: "明代", note: "担当守责", tags: ["duty"] },
+  { name: "戚继光", era: "明代", note: "练兵任事", tags: ["duty"] },
+  { name: "祖冲之", era: "南朝", note: "精密推算", tags: ["study", "craft"] },
+  { name: "郦道元", era: "北魏", note: "实地考察", tags: ["travel", "study"] },
+  { name: "班固", era: "东汉", note: "修史记事", tags: ["study"] },
+  { name: "司马光", era: "宋代", note: "勤勉修史", tags: ["study", "duty"] },
+  { name: "顾炎武", era: "明末", note: "经世求实", tags: ["study"] },
+  { name: "林则徐", era: "清代", note: "任事担当", tags: ["duty"] },
+];
+
+const JINYONG_POOL = [
+  { name: "郭靖", note: "守拙重诺", tags: ["duty", "plain"] },
+  { name: "黄蓉", note: "机变护人", tags: ["wit"] },
+  { name: "乔峰", note: "担当直行", tags: ["duty"] },
+  { name: "令狐冲", note: "洒脱守义", tags: ["free"] },
+  { name: "杨过", note: "孤直重情", tags: ["travel", "feeling"] },
+  { name: "小龙女", note: "清静自守", tags: ["plain"] },
+  { name: "张无忌", note: "宽厚能忍", tags: ["endure"] },
+  { name: "赵敏", note: "果决有谋", tags: ["wit"] },
+  { name: "周芷若", note: "外柔内坚", tags: ["endure"] },
+  { name: "郭襄", note: "明朗任侠", tags: ["free"] },
+  { name: "黄药师", note: "孤高有艺", tags: ["craft"] },
+  { name: "洪七公", note: "侠义护弱", tags: ["duty"] },
+  { name: "一灯大师", note: "放下与担当", tags: ["endure"] },
+  { name: "周伯通", note: "天真守拙", tags: ["plain"] },
+  { name: "段誉", note: "仁厚不争", tags: ["feeling"] },
+  { name: "虚竹", note: "淳厚守诺", tags: ["plain", "duty"] },
+  { name: "阿朱", note: "细心护人", tags: ["feeling"] },
+  { name: "程灵素", note: "隐忍有术", tags: ["medic", "endure"] },
+  { name: "胡斐", note: "侠烈重诺", tags: ["duty"] },
+  { name: "袁承志", note: "稳重任事", tags: ["duty"] },
+  { name: "狄云", note: "朴拙能忍", tags: ["plain", "endure"] },
+  { name: "石破天", note: "质朴不争", tags: ["plain"] },
+  { name: "陈家洛", note: "理想与担当", tags: ["duty"] },
+  { name: "李文秀", note: "坚忍寻路", tags: ["travel", "endure"] },
+  { name: "沐剑屏", note: "柔中有守", tags: ["feeling"] },
+  { name: "双儿", note: "忠诚勤谨", tags: ["plain"] },
+];
+
+function hashSeed(text) {
+  let hash = 2166136261;
+  const source = String(text || "");
+  for (let i = 0; i < source.length; i += 1) {
+    hash ^= source.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
+
+function detectMaterialTags(material) {
   const t = String(material || "");
-  const candidates = [];
+  const tags = [];
+  if (/(机械|五金|机床|技术员|技工|售后|维修|工匠|手艺|操作|木工|电工)/.test(t)) tags.push("craft");
+  if (/(纺织|织布|缝纫)/.test(t)) tags.push("textile");
+  if (/(南下|打工|务工|谋生|寄钱|离省|回乡|回县|外出|远行)/.test(t)) tags.push("travel");
+  if (/(教师|教书|讲台|学生|师范|培训)/.test(t)) tags.push("teach");
+  if (/(农|种地|田|村|庄稼)/.test(t)) tags.push("farm");
+  if (/(医|护士|药|医院)/.test(t)) tags.push("medic");
+  if (/(读书|考试|大学|研究|会计|文员)/.test(t)) tags.push("study");
+  if (/(班组|值班|责任|担当|干部)/.test(t)) tags.push("duty");
+  if (!tags.length) tags.push("plain", "duty");
+  return tags;
+}
 
-  function add(name, era, note) {
-    if (!name || isBlockedStyleAuthor(name)) return;
-    if (candidates.some((c) => c.name === name)) return;
-    candidates.push({ name, era, note });
-  }
+function scoreCandidate(candidate, tags) {
+  return (candidate.tags || []).reduce((sum, tag) => sum + (tags.includes(tag) ? 2 : 0), 0);
+}
 
-  if (/(机械|五金|机床|技术员|技工|售后|维修|工匠|手艺|操作)/.test(t)) {
-    add("鲁班", "春秋", "以巧艺立身");
-    add("马钧", "三国", "工巧发明");
-  }
-  if (/(纺织|织|厂|车间)/.test(t)) {
-    add("黄道婆", "元代", "纺织革新");
-  }
-  if (/(南下|打工|务工|谋生|寄钱|离省|回乡|回县)/.test(t)) {
-    add("张骞", "汉代", "远行求索");
-    add("班超", "东汉", "投笔从戎");
-  }
-  if (/(教师|教书|讲台|学生|师范)/.test(t)) {
-    add("孔子", "春秋", "教化传道");
-  }
-  if (/(农|种|田|村|县|镇)/.test(t)) {
-    add("郑板桥", "清代", "亲民务实");
-  }
-  if (/(医|护士|药)/.test(t)) {
-    add("华佗", "东汉", "行医济世");
-  }
+function excludeNames(list, names) {
+  const blocked = new Set((names || []).map((name) => String(name || "").trim()).filter(Boolean));
+  if (!blocked.size) return list;
+  return list.filter((item) => !blocked.has(item.name));
+}
 
-  add("颜真卿", "唐代", "担当实干");
-  add("王冕", "元代", "布衣自守");
+function selectDiverseHints(pool, material, diversity, limit) {
+  const tags = detectMaterialTags(material);
+  const seed = hashSeed(`${diversity?.openid || ""}|${material || ""}`);
+  const ranked = pool
+    .filter((item) => !isBlockedStyleAuthor(item.name))
+    .map((item) => ({ ...item, score: scoreCandidate(item, tags) }))
+    .sort(
+      (a, b) =>
+        b.score - a.score ||
+        hashSeed(`${seed}|${a.name}`) - hashSeed(`${seed}|${b.name}`)
+    );
 
-  return candidates.slice(0, 5);
+  const matched = ranked.filter((item) => item.score > 0);
+  const base = matched.length >= 4 ? matched : ranked;
+
+  const recentNames = diversity?.recentNames || [];
+  const lastName = diversity?.lastName || recentNames[0] || "";
+  const hotNames = diversity?.hotNames || [];
+
+  let selected = excludeNames(base, [...recentNames, ...hotNames]);
+  if (selected.length < 3) selected = excludeNames(base, [lastName, ...hotNames]);
+  if (selected.length < 3) selected = excludeNames(base, [lastName]);
+  if (selected.length < 3) selected = base;
+
+  return selected.slice(0, limit).map(({ name, era, note }) => ({ name, era, note }));
+}
+
+function pickHistoricalFigureHints(material, diversity) {
+  return selectDiverseHints(HISTORICAL_POOL, material, diversity, 6);
+}
+
+function pickJinyongFigureHints(material, diversity) {
+  return selectDiverseHints(JINYONG_POOL, material, diversity, 6);
+}
+
+function formatFigureHints(title, hints, extra) {
+  if (!hints?.length) return "";
+  const lines = hints.map((h) => `- ${h.name}${h.era ? `（${h.era}·${h.note}）` : `（${h.note}）`}`).join("\n");
+  return `${title}\n${lines}${extra ? `\n${extra}` : ""}`;
+}
+
+function formatAvoidHint(kind, diversity) {
+  const recentNames = diversity?.recentNames || [];
+  const lastName = diversity?.lastName || "";
+  const hotNames = diversity?.hotNames || [];
+  if (!lastName && !recentNames.length && !hotNames.length) return "";
+
+  const label = kind === "jinyong" ? "江湖知音" : "史海知音";
+  const lines = [`【${label}·避免重复】`];
+  if (lastName) lines.push(`- 该用户最近一次已匹配「${lastName}」，本次不要再选此人。`);
+  if (recentNames.length) lines.push(`- 该用户近几次已出现：${recentNames.join("、")}。在仍然贴切的人选中，优先换一位。`);
+  if (hotNames.length) lines.push(`- 近期较多用户匹配到：${hotNames.join("、")}。若有同样贴切的其他人选，不要再选这些热门人物。`);
+  lines.push("- 不得为了避重而选择与原始素材明显不符的人物。");
+  return lines.join("\n");
 }
 
 function formatHistoricalFigureHints(hints) {
-  if (!hints?.length) return "";
-  const lines = hints.map((h) => `- ${h.name}（${h.era}·${h.note}）`).join("\n");
-  return `【史海知音·素材导向候选】请优先从下列与原始素材事实相近的人物中选 1 位（可不在列表中，但不得选文风作者禁选名单）：\n${lines}`;
+  return formatFigureHints(
+    "【史海知音·素材导向候选】请优先从下列与原始素材事实相近的人物中选 1 位（可不在列表中，但不得选文风作者禁选名单）：",
+    hints
+  );
 }
 
 const JINYONG_USER_APPEND = `【本篇须附带·江湖知音】
@@ -133,13 +260,23 @@ function getFigureMatchKind(style, wuxiaTone) {
 }
 
 function getFigureMatchUserAppend(kind, options = {}) {
+  const diversity = options.diversity || null;
   if (kind === "historical") {
-    const hints = pickHistoricalFigureHints(options.material || "");
+    const hints = pickHistoricalFigureHints(options.material || "", diversity);
     const blockHint = getHistoricalStyleAuthorBlockHint(options.classicalPick);
     const hintBlock = formatHistoricalFigureHints(hints);
-    return [HISTORICAL_USER_APPEND_BASE, hintBlock, blockHint].filter(Boolean).join("\n\n");
+    const avoidHint = formatAvoidHint(kind, diversity);
+    return [HISTORICAL_USER_APPEND_BASE, hintBlock, avoidHint, blockHint].filter(Boolean).join("\n\n");
   }
-  if (kind === "jinyong") return JINYONG_USER_APPEND;
+  if (kind === "jinyong") {
+    const hints = pickJinyongFigureHints(options.material || "", diversity);
+    const hintBlock = formatFigureHints(
+      "【江湖知音·素材导向候选】请优先从下列与原始素材处境相近的角色中选 1 位（可不在列表中，但不得选纯反派）：",
+      hints
+    );
+    const avoidHint = formatAvoidHint(kind, diversity);
+    return [JINYONG_USER_APPEND, hintBlock, avoidHint].filter(Boolean).join("\n\n");
+  }
   return "";
 }
 
@@ -245,6 +382,7 @@ module.exports = {
   getFigureMatchKind,
   getFigureMatchUserAppend,
   pickHistoricalFigureHints,
+  pickJinyongFigureHints,
   parseBiographyWithFigureMatch,
   WUXIA_TONE_LEGEND,
 };
